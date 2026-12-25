@@ -1,0 +1,47 @@
+* {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 7vh;
+  font-weight: bold;
+  text-align: center;
+  width: 100%;
+}
+
+.overflow-right {
+  display: flex;
+  justify-content: flex-end;
+  white-space: nowrap;
+  overflow: hidden;
+  color: gray;
+}
+
+html, body {
+  margin: 0;       /* remove the default margin          */
+  height: 100%;    /* make the html,body fill the page   */
+  background-color: #000000;
+  color: #FFFF;
+}
+
+table {
+  table-layout: fixed;
+}
+
+button {
+  background-color: #718deb;
+  /* border: 1% solid #a3aecf; */
+  border-radius: 1vh;
+  color: white;
+  padding: 4vh 1vw;
+  display: inline-block;
+  cursor: pointer;
+}
+
+#overlay {
+  position: absolute;
+  display: inline-block; /* Hidden by default */
+  text-align: right;
+  width: fit-content;
+  left: 55%;
+  top: 20%;
+  color: rgb(0, 232, 85);
+  z-index: 2; /* Specify a stack order in case you're using a different order for other elements */
+}

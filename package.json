@@ -1,0 +1,16 @@
+{
+  "devDependencies": {
+    "esbuild": "0.25.2",
+    "typescript": "^6.0.2"
+  },
+  "scripts": {
+    "build": "esbuild ./src/index.tsx --bundle --sourcemap --outdir=./bin --watch",
+    "install-modules": "npm ci"
+  },
+  "dependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
