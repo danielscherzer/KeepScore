@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 
 function IncText(increment: number): string {
 	switch(increment) {
@@ -8,23 +8,33 @@ function IncText(increment: number): string {
 	}
 }
 
-function Player(): React.JSX.Element {
-	const [points, setPoints] = useState(0);
+function getInitialState(name: string, defaultValue: any): any {
+  const item = localStorage.getItem(name)
+  return item ? JSON.parse(item) : defaultValue
+}
+
+function Player(id: string): React.JSX.Element {
+	const [player, setPlayer] = useState(getInitialState(id +'player', 'Player ' + id));
+	const [points, setPoints] = useState(getInitialState(id +'points', 0));
 	const [newPoints, setNewPoints] = useState(0);
-	const [rounds, setRounds] = useState([] as number[]);
+	const [rounds, setRounds] = useState(getInitialState(id +'rounds', [] as number[]));
 	const timeOutRef = useRef(0);
+
+	useEffect(() => { localStorage.setItem(id +'player', JSON.stringify(player))}, [player])
+	useEffect(() => { localStorage.setItem(id +'points', JSON.stringify(points))}, [points])
+	useEffect(() => { localStorage.setItem(id +'rounds', JSON.stringify(rounds))}, [rounds])
 
 	function IncButton(increment: number): React.JSX.Element {
 		return(
 			<button onClick={() => {
-				setPoints(p => p + increment)
+				setPoints((p: number) => p + increment)
 				setNewPoints(p => {
 					const updated = p + increment;
 					if(timeOutRef.current) clearTimeout(timeOutRef.current);
 					timeOutRef.current = setTimeout(() => 
 						{
-						setRounds(r => [...r, updated]);
-						if(rounds.length > 5) setRounds(r => r.slice(1));
+						setRounds((r: number[]) => [...r, updated]);
+						if(rounds.length > 5) setRounds((r: number[]) => r.slice(1));
 						setNewPoints(0);
 					}
 					, 2000);
@@ -43,15 +53,22 @@ function Player(): React.JSX.Element {
 	}
 
 	function Rounds() {
-		return 0 == rounds.length ? "rounds" : rounds.join('   ');
+		return 0 == rounds.length ? "1. round" : rounds.join('   ');
 	}
 
 	return(
 		<div className="vertical-stack">
-			<div className="overflow-right">{Rounds()}</div>
+			<div className="justify-space-between">
+				<input type="text" value={player} onChange={(e) => setPlayer(e.target.value)}/>
+				<div className="overflow-right">{Rounds()}</div>
+
+			</div>
 			<div className="grid-row-3">
 				<div>{IncButton(-1)}</div>
-				<div>{points}<div className="overflow-right">{Overlay()}</div></div>
+				<div className="points">
+					{points}
+					{Overlay()}
+				</div>
 				<div>{IncButton(1)}</div>
 			</div>
 			<div className="grid-row-4">
@@ -60,25 +77,6 @@ function Player(): React.JSX.Element {
 				<div>{IncButton(5)}</div>
 				<div>{IncButton(10)}</div>
 			</div>
-			{/* <table>
-				<tbody>
-				<tr>
-					<td>{IncButton(-1)}</td>
-					<td>{points}{Overlay()}</td>
-					<td>{IncButton(1)}</td>
-				</tr>
-				</tbody>
-			</table>
-			<table>
-				<tbody>
-				<tr>
-					<td>{IncButton(-10)}</td>
-					<td>{IncButton(-5)}</td>
-					<td>{IncButton(5)}</td>
-					<td>{IncButton(10)}</td>
-				</tr>
-				</tbody>
-			</table> */}
 		</div>
 	)	
 }
@@ -86,8 +84,8 @@ function Player(): React.JSX.Element {
 export default function App() {
 	return (
 		<div>
-			<Player />
-			<Player />
+			{Player("1")}
+			{Player("2")}
 		</div>
 	)
 }
