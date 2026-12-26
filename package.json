@@ -4,8 +4,8 @@
     "typescript": "^6.0.2"
   },
   "scripts": {
-    "build": "esbuild ./src/index.tsx --bundle --sourcemap --outdir=./bin --watch",
-    "build-ci": "esbuild ./src/index.tsx --bundle --sourcemap --outdir=./bin",
+    "build": "esbuild ./src/index.tsx --bundle --sourcemap --outdir=./public/bin --watch",
+    "publish": "esbuild ./src/index.tsx --bundle --sourcemap --outdir=./public/bin --minify",
     "install-modules": "npm ci"
   },
   "dependencies": {

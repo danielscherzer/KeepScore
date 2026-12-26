@@ -32,13 +32,13 @@ jobs:
       run: npm ci
       
     - name: Build
-      run: npm run build-ci
+      run: npm run publish
       
     - name: Upload artifact
       uses: actions/upload-artifact@v4
       with:
         name: github-pages
-        path: '.'
+        path: './public'
 
     - name: Deploy to GitHub Pages
       id: deployment
