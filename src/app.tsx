@@ -49,7 +49,18 @@ function Player(): React.JSX.Element {
 	return(
 		<div className="vertical-stack">
 			<div className="overflow-right">{Rounds()}</div>
-			<table>
+			<div className="grid-row-3">
+				<div>{IncButton(-1)}</div>
+				<div>{points}<div className="overflow-right">{Overlay()}</div></div>
+				<div>{IncButton(1)}</div>
+			</div>
+			<div className="grid-row-4">
+				<div>{IncButton(-10)}</div>
+				<div>{IncButton(-5)}</div>
+				<div>{IncButton(5)}</div>
+				<div>{IncButton(10)}</div>
+			</div>
+			{/* <table>
 				<tbody>
 				<tr>
 					<td>{IncButton(-1)}</td>
@@ -67,7 +78,7 @@ function Player(): React.JSX.Element {
 					<td>{IncButton(10)}</td>
 				</tr>
 				</tbody>
-			</table>
+			</table> */}
 		</div>
 	)	
 }

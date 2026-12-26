@@ -17,36 +17,40 @@
 
 html, body {
   margin: 0;       /* remove the default margin          */
-  height: 0%;    /* make the html,body fill the page   */
-  background-color: #000000;
-  color: #FFFF;
+  height: 100%;    /* make the html,body fill the page   */
+  background-color: black;
+  color: white;
 }
 
 .vertical-stack {
   display: flex;
   flex-direction: column; /* Stapelt Elemente vertikal */
-  height: 100%;
+  /* height: 100%; */
   width: 100%;
-  background-color: #0000;
   position: relative;
 }
 
-table {
-  table-layout: fixed;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.grid-row-3,
+.grid-row-4 {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 5px; /* Abstand zwischen den Zeilen */
 }
 
-/* .fourColumns td {
-  width: 25%;
-} */
+.grid-row-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-row-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
 
 button {
   background-color: #515564;
   font-size: 5vh;
   border-radius: 1vh;
   color: white;
-  padding: 4vh 1vw;
+  height: 100%;
   display: inline-block;
   cursor: pointer;
 }
