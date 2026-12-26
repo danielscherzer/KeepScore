@@ -35,7 +35,7 @@ button {
   cursor: pointer;
 }
 
-#overlay {
+.overlay {
   position: absolute;
   display: inline-block; /* Hidden by default */
   text-align: right;
@@ -44,4 +44,8 @@ button {
   top: 20%;
   color: rgb(0, 232, 85);
   z-index: 2; /* Specify a stack order in case you're using a different order for other elements */
+}
+
+.negative {
+  color: red;
 }
