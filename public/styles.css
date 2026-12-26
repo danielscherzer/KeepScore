@@ -14,9 +14,9 @@ html, body {
 }
 
 .vertical-stack {
-  display: flex;
-  flex-direction: column; /* Stapelt Elemente vertikal */
-  /* height: 100%; */
+  display: grid;
+  grid-template-rows: 1fr 2fr 2fr;
+  height: 100%;
   width: 100%;
   position: relative;
 }
@@ -28,11 +28,12 @@ html, body {
 
 input {
   font-size: 4vh;
-  background-color: #000;
+  background-color: transparent;
   border: none;
   text-align: left;
   color: white;
 }
+
 input:focus {
   outline:none!important;
 }
@@ -50,7 +51,7 @@ input:focus {
   display: grid;
   gap: 5px;
   margin-bottom: 5px; /* Abstand zwischen den Zeilen */
-  height: 20%; /* Höhe der Zeilen */
+  height: 95%; /* Höhe der Zeilen */
 }
 
 .grid-row-3 {
@@ -66,13 +67,24 @@ input:focus {
   font-weight: bold;
 }
 
+.points:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f9f9f9;
+  min-width: 200px;
+}
+
 button {
   background-color: #515564;
   font-size: 5vh;
   border-radius: 1vh;
   color: white;
   height: 100%;
-  display: inline-block;
+  display: block;
   cursor: pointer;
 }
 
