@@ -5,6 +5,7 @@
   },
   "scripts": {
     "build": "esbuild ./src/index.tsx --bundle --sourcemap --outdir=./bin --watch",
+    "build-ci": "esbuild ./src/index.tsx --bundle --sourcemap --outdir=./bin",
     "install-modules": "npm ci"
   },
   "dependencies": {
