@@ -3,6 +3,7 @@
   font-size: 7vh;
   font-weight: bold;
   text-align: center;
+  vertical-align: middle;
   width: 100%;
 }
 
@@ -10,24 +11,36 @@
   display: flex;
   justify-content: flex-end;
   white-space: nowrap;
-  overflow: hidden;
   color: gray;
 }
 
 html, body {
   margin: 0;       /* remove the default margin          */
-  height: 100%;    /* make the html,body fill the page   */
+  height: 0%;    /* make the html,body fill the page   */
   background-color: #000000;
   color: #FFFF;
 }
 
-table {
-  table-layout: fixed;
+.vertical-stack {
+  display: flex;
+  flex-direction: column; /* Stapelt Elemente vertikal */
+  height: 100%;
+  width: 100%;
+  background-color: #0000;
 }
 
+table {
+  table-layout: fixed;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* .fourColumns td {
+  width: 25%;
+} */
+
 button {
-  background-color: #6679b9;
-  /* border: 1% solid #a3aecf; */
+  background-color: #515564;
   border-radius: 1vh;
   color: white;
   padding: 4vh 1vw;

@@ -47,8 +47,8 @@ function Player(): React.JSX.Element {
 	}
 
 	return(
-		<div style={{position: "relative"}}>
-			<div id="rounds" className="overflow-right">{Rounds()}</div>
+		<div className="vertical-stack">
+			<div className="overflow-right">{Rounds()}</div>
 			<table>
 				<tbody>
 				<tr>
