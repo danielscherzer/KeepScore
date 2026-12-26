@@ -76,11 +76,6 @@ export default function App() {
 	return (
 		<div>
 			<Player />
-			<p></p>
-			<Player />
-			<p></p>
-			<Player />
-			<p></p>
 			<Player />
 		</div>
 	)
