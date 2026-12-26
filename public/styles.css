@@ -24,7 +24,7 @@ html, body {
 
 .vertical-stack {
   display: flex;
-  flex-direction: column; // Stapelt Elemente vertikal
+  flex-direction: column; /* Stapelt Elemente vertikal */
   height: 100%;
   width: 100%;
   background-color: #0000;
