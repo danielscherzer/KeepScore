@@ -50,8 +50,8 @@ input:focus {
 .grid-row-4 {
   display: grid;
   gap: 5px;
-  margin-bottom: 5px; /* Abstand zwischen den Zeilen */
-  height: 95%; /* Höhe der Zeilen */
+  margin-bottom: 5px;
+  height: 95%;
 }
 
 .grid-row-3 {
@@ -74,15 +74,16 @@ input:focus {
 .dropdown-content {
   display: none;
   position: absolute;
-  background-color: #f9f9f9;
-  min-width: 200px;
+  height: 30%;
+  width: 30%;
+  top: 25%;
 }
 
 button {
-  background-color: #515564;
+  background-color: white;
+  color: black;
   font-size: 5vh;
-  border-radius: 1vh;
-  color: white;
+  border-radius: 0vh;
   height: 100%;
   display: block;
   cursor: pointer;
