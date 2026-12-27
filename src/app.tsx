@@ -32,8 +32,9 @@ function Player(id: string): React.JSX.Element {
 					const updated = p + increment;
 					if (timeOutRef.current) clearTimeout(timeOutRef.current);
 					timeOutRef.current = setTimeout(() => {
-						setRounds((r: number[]) => [...r, updated]);
-						if (rounds.length > 5) setRounds((r: number[]) => r.slice(1));
+						let newRounds = [...rounds, updated];
+						if (rounds.length > 5) newRounds = newRounds.slice(1);
+						setRounds(newRounds);
 						setNewPoints(0);
 					}
 						, 2000);
