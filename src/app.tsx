@@ -26,7 +26,7 @@ function Player(id: string): React.JSX.Element {
 
 	function IncButton(increment: number): React.JSX.Element {
 		return (
-			<button onClick={() => {
+			<button onClick= { () => {
 				setPoints((p: number) => p + increment)
 				setNewPoints(p => {
 					const updated = p + increment;
@@ -36,9 +36,7 @@ function Player(id: string): React.JSX.Element {
 						if (rounds.length > 5) newRounds = newRounds.slice(1);
 						setRounds(newRounds);
 						setNewPoints(0);
-					}
-						, 2000);
-
+					}, 2000);
 					return updated;
 				})
 			}}>
