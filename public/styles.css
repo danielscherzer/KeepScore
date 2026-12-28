@@ -29,7 +29,7 @@ html, body {
     max-width: 100%;          /* Verhindert, dass Element den Parent sprengt */
   }
 
-  .rounds {
+  .right-aligned-gray {
     color: gray;
     text-align: right;
   }

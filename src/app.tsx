@@ -1,10 +1,14 @@
 import React, { useState, useRef, useEffect } from "react";
 
 function IncText(increment: number): string {
+	return (increment > 0 ? "+" : "") + increment.toString();
+}
+
+function IncButtonText(increment: number): string {
 	switch (increment) {
 		case -1: return "-";
 		case 1: return "+";
-		default: return (increment > 0 ? "+" : "") + increment.toString();
+		default: return IncText(increment);
 	}
 }
 
@@ -33,31 +37,37 @@ function Player(id: string): React.JSX.Element {
 					if (timeOutRef.current) clearTimeout(timeOutRef.current);
 					timeOutRef.current = setTimeout(() => {
 						let newRounds = [...rounds, updated];
+						// newRounds = newRounds.slice(-5); // Keep only the last 5 rounds
 						setRounds(newRounds);
 						setNewPoints(0);
 					}, 2000);
 					return updated;
 				})
 			}}>
-				{IncText(increment)}
+				{IncButtonText(increment)}
 			</button>)
 	}
 
 	function Overlay() {
 		if (0 == newPoints) return null;
 		const className = newPoints > 0 ? "overlay" : "overlay negative";
-		return (<div className={className}>{newPoints}</div>);
+		return (<div className={className}>{IncText(newPoints)}</div>);
+	}
+
+	function LastRound() {
+		return 0 == rounds.length ? "" : `${rounds.length}. ${IncText(rounds.at(-1))}`;
+		// 0 == rounds.length ? "1. round" : rounds.join('   ');
 	}
 
 	function Rounds() {
-		return 0 == rounds.length ? "1. round" : rounds.join('   ');
+		0 == rounds.length ? "1. round" : rounds.join('   ');
 	}
 
 	return (
 		<div className="vertical-stack">
 			<div className="grid-row-2">
 				<input type="text" value={player} onChange={(e) => setPlayer(e.target.value)} />
-				<div className="single-line rounds">{Rounds()}</div>
+				<div className="single-line right-aligned-gray">{LastRound()}</div>
 
 			</div>
 			<div className="grid-row-3">
