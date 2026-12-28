@@ -33,7 +33,6 @@ function Player(id: string): React.JSX.Element {
 					if (timeOutRef.current) clearTimeout(timeOutRef.current);
 					timeOutRef.current = setTimeout(() => {
 						let newRounds = [...rounds, updated];
-						if (rounds.length > 5) newRounds = newRounds.slice(1);
 						setRounds(newRounds);
 						setNewPoints(0);
 					}, 2000);
@@ -56,9 +55,9 @@ function Player(id: string): React.JSX.Element {
 
 	return (
 		<div className="vertical-stack">
-			<div className="justify-space-between">
+			<div className="grid-row-2">
 				<input type="text" value={player} onChange={(e) => setPlayer(e.target.value)} />
-				<div className="overflow-right">{Rounds()}</div>
+				<div className="single-line rounds">{Rounds()}</div>
 
 			</div>
 			<div className="grid-row-3">
@@ -93,6 +92,7 @@ export default function App() {
 			{Player("1")}
 			{Player("2")}
 			{Player("3")}
+			{/* {Player("4")} */}
 		</div>
 	)
 }
